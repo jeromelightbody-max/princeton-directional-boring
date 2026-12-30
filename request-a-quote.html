@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a Free Quote | Directional Boring Princeton TX</title>
+<meta name="description" content="Request a free directional boring quote in Princeton, TX. Tell us what is being installed, how long the bore is and what it passes under — the quote is free and itemised.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <a class="wordmark" href="index.html">Princeton <span>Directional Boring</span></a>
+  <nav class="main">
+    <a href="residential-service-drops.html">Residential</a>
+    <a href="commercial-utility-boring.html">Commercial</a>
+    <a href="road-driveway-crossings.html">Crossings</a>
+    <a href="service-areas.html">Service Areas</a>
+    <a href="about.html">About</a>
+  </nav>
+  <a class="btn" href="request-a-quote.html">Request a free quote</a>
+</header>
+<div class="wrap">
+  <h1>Request a Free Quote</h1>
+  <p>The more of this you can fill in, the more accurate the quote. Every quote is free and itemised.</p>
+  <form class="quote" id="quoteForm">
+    <div class="grid2">
+      <div><label for="name">Your name</label><input id="name" required></div>
+      <div><label for="phone">Phone</label><input id="phone" type="tel" required></div>
+    </div>
+    <div><label for="email">Email</label><input id="email" type="email" required></div>
+    <div><label for="service">Service needed</label>
+      <select id="service">
+        <option>Residential service drop</option>
+        <option>Commercial / utility bore</option>
+        <option>Road or driveway crossing</option>
+        <option>Something else</option>
+      </select>
+    </div>
+    <div><label for="city">Job city / address</label><input id="city" placeholder="e.g. Princeton — street address if you have it"></div>
+    <div><label for="desc">Describe the work</label><textarea id="desc" rows="5" placeholder="What is being installed, roughly how long is the bore, and what does it pass under (road, driveway, utilities)?"></textarea></div>
+    <div class="grid2">
+      <div><label for="date">Preferred date</label><input id="date" type="date"></div>
+      <div><label for="contact">Preferred contact</label>
+        <select id="contact"><option>Call</option><option>Text</option><option>Email</option></select>
+      </div>
+    </div>
+    <button class="btn" type="submit">Request my free quote</button>
+    <p class="small">Submitting opens your email app with the request filled in and addressed to us — just press send. Photos of the site help: attach them to that email.</p>
+  </form>
+</div>
+<footer class="site">
+  <div class="cols">
+    <div><strong>Princeton Directional Boring</strong><p>Directional boring and trenchless installation in Princeton, TX and Collin County.</p></div>
+    <div><strong>Services</strong><p><a href="residential-service-drops.html">Residential Service Drops</a><br><a href="commercial-utility-boring.html">Commercial &amp; Utility Bores</a><br><a href="road-driveway-crossings.html">Road &amp; Driveway Crossings</a></p></div>
+    <div><strong>Get started</strong><p><a href="request-a-quote.html">Request a free quote</a><br><a href="service-areas.html">Service Areas</a><br><a href="about.html">About</a></p></div>
+  </div>
+</footer>
+<script>
+document.getElementById('quoteForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  function v(id){ return document.getElementById(id).value || ''; }
+  var subject = 'Quote request — directional boring, ' + (v('city') || 'Princeton TX');
+  var body = [
+    'Name: ' + v('name'),
+    'Phone: ' + v('phone'),
+    'Email: ' + v('email'),
+    'Service needed: ' + v('service'),
+    'Job city/address: ' + v('city'),
+    'Preferred date: ' + v('date'),
+    'Preferred contact: ' + v('contact'),
+    '',
+    'The work:',
+    v('desc')
+  ].join('\n');
+  window.location.href = 'mailto:jeromelightbody@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

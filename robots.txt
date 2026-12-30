@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jeromelightbody-max.github.io/princeton-directional-boring/sitemap.xml
