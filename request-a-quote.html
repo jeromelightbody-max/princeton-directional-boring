@@ -45,7 +45,8 @@
       </div>
     </div>
     <button class="btn" type="submit">Request my free quote</button>
-    <p class="small">Submitting opens your email app with the request filled in and addressed to us — just press send. Photos of the site help: attach them to that email.</p>
+    <p class="small" id="formStatus">Your request goes straight to us — no email app needed. We reply with a free, itemised quote.</p>
+    <input id="company" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
   </form>
 </div>
 <footer class="site">
@@ -56,23 +57,28 @@
   </div>
 </footer>
 <script>
+var LEAD_ENDPOINT = 'https://princeton-leads.jeromelightbody.workers.dev';
 document.getElementById('quoteForm').addEventListener('submit', function (e) {
   e.preventDefault();
   function v(id){ return document.getElementById(id).value || ''; }
-  var subject = 'Quote request — directional boring, ' + (v('city') || 'Princeton TX');
-  var body = [
-    'Name: ' + v('name'),
-    'Phone: ' + v('phone'),
-    'Email: ' + v('email'),
-    'Service needed: ' + v('service'),
-    'Job city/address: ' + v('city'),
-    'Preferred date: ' + v('date'),
-    'Preferred contact: ' + v('contact'),
-    '',
-    'The work:',
-    v('desc')
-  ].join('\n');
-  window.location.href = 'mailto:jeromelightbody@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  var status = document.getElementById('formStatus');
+  status.textContent = 'Sending your request...';
+  fetch(LEAD_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: v('name'), phone: v('phone'), email: v('email'),
+      service: v('service'), city: v('city'), description: v('desc'),
+      preferredDate: v('date'), preferredContact: v('contact'),
+      company: v('company')
+    })
+  }).then(function (r) {
+    if (!r.ok) throw new Error('send failed');
+    document.getElementById('quoteForm').reset();
+    status.textContent = 'Request received. We will reply with your free, itemised quote.';
+  }).catch(function () {
+    status.textContent = 'That did not go through. Please check your connection and press send again.';
+  });
 });
 </script>
 </body>
